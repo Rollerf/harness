@@ -7,8 +7,15 @@ artifacts:
     description: Observable behavior, one file per capability
     template: spec.md
     instruction: |
-      Describe observable behavior only. Use one SHALL requirement per behavior and
-      a Given/When/Then scenario. Add edge scenarios only when behavior differs.
+      Before drafting, research only the relevant existing behavior. When bounded
+      repository exploration would help and the researcher subagent is available,
+      prefer delegating that read-only exploration to researcher. The main agent
+      synthesizes the findings and writes the specs. If researcher is unavailable
+      or delegation adds no value, inspect the relevant code directly.
+      Describe observable behavior only. Use one SHALL requirement per behavior.
+      Write scenarios with separate - **GIVEN**, - **WHEN**, and - **THEN** steps
+      so OpenSpec can validate the trigger and outcome. Add edge scenarios only
+      when behavior differs.
       Reuse an existing capability name when changing existing behavior.
     requires: []
   - id: plan
@@ -16,6 +23,9 @@ artifacts:
     description: Decisions, contracts, vertical phases, checks and review evidence
     template: plan.md
     instruction: |
+      If a code fact needed for planning is still unknown, prefer the available
+      researcher subagent for a narrow read-only question; otherwise verify it
+      directly. The main agent owns decisions and the plan.
       Keep the plan concise and tied to the specs. Each phase must deliver useful
       behavior end to end and leave the project verifiable. Identify changed public
       contracts and the smallest tests that prove the behavior. Record the evidence

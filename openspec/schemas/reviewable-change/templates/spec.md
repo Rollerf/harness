@@ -12,4 +12,6 @@ The system SHALL <!-- observable behavior -->.
 
 #### Scenario: <!-- Scenario name -->
 
-- Given <!-- initial state -->, when <!-- action -->, then <!-- observable result -->.
+- **GIVEN** <!-- initial state -->
+- **WHEN** <!-- action -->
+- **THEN** <!-- observable result -->

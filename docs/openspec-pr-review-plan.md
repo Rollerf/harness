@@ -9,7 +9,7 @@ Provide a lean OpenSpec workflow that produces reviewable, phased changes and a 
 ## Context
 
 - This repository contains agent configuration and guidance, not an OpenSpec application project.
-- OpenSpec 1.8.0 is installed locally.
+- OpenSpec 2.2.0 is installed locally; the schema was revalidated after upgrading.
 - The schema uses two artifacts: behavior specs and a phased plan.
 - The approved plan is stored in `docs/`.
 

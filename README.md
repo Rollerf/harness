@@ -7,7 +7,7 @@ Configuración y recursos reutilizables para trabajar con agentes de código. El
 | Ruta | Contenido |
 | --- | --- |
 | [`agents/skills/`](agents/skills/) | Fuente única de todas las skills. |
-| [`agents/researcher.toml`](agents/researcher.toml) | Configuración del agente de investigación. |
+| [`agents/`](agents/) | Perfiles del subagente `researcher` para Codex y Copilot. |
 | [`openspec/`](openspec/) | Schema propio e instrucciones de instalación. |
 | [`claude/`](claude/) | Configuración y plantillas específicas de Claude. |
 | [`config.toml`](config.toml) | Configuración específica de Codex. |
@@ -35,3 +35,27 @@ Repite el patrón con `rpi-plan`, `rpi-implement` o `git-conventional-commit` se
 Para evaluar un cambio: «Usa la skill `review-pr` para revisar el diff contra `main`, ejecuta las comprobaciones pertinentes y prepara evidencia». Indica la PR o los branches. La skill deja un informe local; publicar comentarios o medios requiere una instrucción aparte.
 
 Para el schema de OpenSpec, sigue la [guía de `openspec/`](openspec/README.md).
+
+## Instalar el subagente `researcher`
+
+Las skills RPI llaman a un investigador para exploración acotada. El rol es común, pero cada herramienta exige un formato y una ubicación distintos. Instala solo el perfil de las herramientas que uses, desde la raíz del proyecto destino:
+
+| Herramienta | Archivo fuente | Ubicación en el proyecto |
+| --- | --- | --- |
+| Codex | [`agents/researcher.toml`](agents/researcher.toml) | `.codex/agents/researcher.toml` |
+| Claude Code | [`claude/.claude/agents/researcher.md`](claude/.claude/agents/researcher.md) | `.claude/agents/researcher.md` |
+| GitHub Copilot | [`agents/researcher.agent.md`](agents/researcher.agent.md) | `.github/agents/researcher.agent.md` |
+
+```sh
+HARNESS=/ruta/al/harness
+mkdir -p .codex/agents .claude/agents .github/agents
+cp "$HARNESS/agents/researcher.toml" .codex/agents/
+cp "$HARNESS/claude/.claude/agents/researcher.md" .claude/agents/
+cp "$HARNESS/agents/researcher.agent.md" .github/agents/
+```
+
+Puedes instalarlo de forma personal en `~/.codex/agents/` o `~/.claude/agents/` si no quieres copiarlo a cada proyecto. Para Copilot, el perfil de proyecto va en `.github/agents/`. Tras instalarlo, abre una sesión nueva y pide al agente principal que delegue una investigación concreta en `researcher`.
+
+En Copilot cloud sobre GitHub.com, el perfil debe estar confirmado en la rama predeterminada para aparecer en el selector; copiarlo localmente sirve para el trabajo en el IDE o la CLI.
+
+En Codex, el perfil TOML permite elegir modelo e instrucciones. El `sandbox_mode` del perfil **no establece permisos de solo lectura independientes**: los subagentes heredan los permisos de la sesión principal. En Claude se limita a `Read`, `Glob` y `Grep`; en Copilot, a `read` y `search`. Las versiones concretas de modelo son específicas de cada herramienta y pueden cambiar sin alterar el rol de investigación.

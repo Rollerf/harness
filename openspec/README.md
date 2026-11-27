@@ -36,8 +36,12 @@ openspec instructions apply --change mi-cambio
 
 Las instrucciones de `specs` generan `openspec/changes/mi-cambio/specs/**/*.md` con comportamiento observable. Las de `plan` generan `openspec/changes/mi-cambio/plan.md` con decisiones, contratos, fases y evidencia prevista para la revisión. Redacta primero las specs: `plan` depende de ellas. Ejecuta la validación después de escribir ambos artefactos. `apply` utiliza las casillas de `plan.md` para seguir el progreso.
 
+Con OpenSpec 2.2, cada escenario de la spec usa pasos separados `- **GIVEN**`, `- **WHEN**` y `- **THEN**`. La forma anterior en una sola línea no pasa la validación estricta.
+
+El schema prefiere delegar en `researcher` la exploración acotada del código cuando haga falta y esté disponible. El agente principal sintetiza los hallazgos y redacta los artefactos. Si no instalas `researcher`, el mismo agente puede investigar directamente; consulta las [rutas de instalación](../README.md#instalar-el-subagente-researcher).
+
 La skill [`review-pr`](../agents/skills/review-pr/SKILL.md) evalúa el resultado y prepara evidencias para frontend o backend; su instalación se explica en el [README principal](../README.md).
 
 ## Verificación del schema
 
-Se probó con OpenSpec 1.8.0 en un proyecto temporal: `openspec schema validate reviewable-change` pasó, `specs` desbloqueó `plan`, `openspec validate sample-review --strict --no-interactive` pasó y `openspec instructions apply` leyó las tareas del plan.
+Se probó con OpenSpec 2.2.0 en un proyecto temporal: `openspec schema validate reviewable-change` pasó, `specs` desbloqueó `plan`, `openspec validate verify-v2 --strict --no-interactive` pasó y `openspec instructions apply` leyó las tareas del plan.
