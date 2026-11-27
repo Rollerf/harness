@@ -7,7 +7,7 @@ description: Research and create an approved, persistent phased implementation p
 
 Create an implementation-ready plan from repository evidence.
 
-This workflow is inspired by CodelyTV/agent-harness:
+This workflow:
 - delegate repository exploration;
 - make affected contracts explicit;
 - use vertical implementation slices;

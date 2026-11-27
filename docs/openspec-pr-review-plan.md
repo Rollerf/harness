@@ -10,8 +10,8 @@ Provide a lean OpenSpec workflow that produces reviewable, phased changes and a 
 
 - This repository contains agent configuration and guidance, not an OpenSpec application project.
 - OpenSpec 1.8.0 is installed locally.
-- Codely's `codely-spec-plan` supplies the two-artifact starting point: behavior specs and a phased plan.
-- `.agents/` is read-only in this workspace, so this approved plan is stored in `docs/`.
+- The schema uses two artifacts: behavior specs and a phased plan.
+- The approved plan is stored in `docs/`.
 
 ## Public contracts
 
