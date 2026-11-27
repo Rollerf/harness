@@ -4,7 +4,6 @@ description: Create a git commit following the team's Conventional Commit conven
 disable-model-invocation: false
 user-invocable: true
 metadata:
-  author: Chema <rollerfdeveloper@gmail.com>
   version: "1.0"
   license: MIT
 ---
