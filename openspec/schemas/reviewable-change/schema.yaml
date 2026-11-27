@@ -1,0 +1,33 @@
+name: reviewable-change
+version: 1
+description: Lean behavior specs and a phased plan with review evidence
+artifacts:
+  - id: specs
+    generates: "specs/**/*.md"
+    description: Observable behavior, one file per capability
+    template: spec.md
+    instruction: |
+      Describe observable behavior only. Use one SHALL requirement per behavior and
+      a Given/When/Then scenario. Add edge scenarios only when behavior differs.
+      Reuse an existing capability name when changing existing behavior.
+    requires: []
+  - id: plan
+    generates: plan.md
+    description: Decisions, contracts, vertical phases, checks and review evidence
+    template: plan.md
+    instruction: |
+      Keep the plan concise and tied to the specs. Each phase must deliver useful
+      behavior end to end and leave the project verifiable. Identify changed public
+      contracts and the smallest tests that prove the behavior. Record the evidence
+      a reviewer will need: desktop and mobile captures for visual UI changes;
+      request/response or command/output for backend behavior; diagrams only when
+      structure, dependencies or flow change. Never claim evidence that was not made.
+      Only phase tasks are checkboxes. Do not prescribe commits or PR publication.
+    requires: [specs]
+apply:
+  requires: [plan]
+  tracks: plan.md
+  instruction: |
+    Implement the first phase with unchecked tasks. Check off only completed tasks.
+    Run the phase verification, record actual results, and stop for review before
+    starting another phase unless the user explicitly requests the full plan.

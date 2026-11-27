@@ -1,0 +1,48 @@
+# ─────────────────────────────
+# MAIN AGENT
+# ─────────────────────────────
+
+model = "gpt-6-sol"
+model_reasoning_effort = "medium"
+personality = "pragmatic"
+
+# ─────────────────────────────
+# TRUSTED REPOS
+# ─────────────────────────────
+
+[projects."/home/chema/programming/projects/opencode"]
+trust_level = "trusted"
+
+[projects."/home/chema/programming/projects/minsait/multitenancydabase"]
+trust_level = "trusted"
+
+[projects."/home/chema/programming/projects/asistente-dieta-back"]
+trust_level = "trusted"
+
+[projects."/home/chema/programming/projects/consulta-nutricion/generador-pdfs"]
+trust_level = "trusted"
+
+[projects."/home/chema/programming/projects/amesInmobiliaria/ames-crm"]
+trust_level = "trusted"
+
+[projects."/mnt/c/projects/declaracion"]
+trust_level = "trusted"
+
+[projects."/home/chema/programming/corne_keyboard/corne_mac_fix"]
+trust_level = "trusted"
+
+[projects."/home/chema/programming/projects/amesInmobiliaria"]
+trust_level = "trusted"
+
+[projects."/home/chema/programming/projects/amesInmobiliaria/ames-crm-front"]
+trust_level = "trusted"
+
+# ─────────────────────────────
+# SUBAGENTS
+# ─────────────────────────────
+
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 2
+default_subagent_model = "gpt-6-luna"
+default_subagent_reasoning_effort = "high"
