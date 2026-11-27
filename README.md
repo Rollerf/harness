@@ -56,6 +56,6 @@ cp "$HARNESS/agents/researcher.agent.md" .github/agents/
 
 Puedes instalarlo de forma personal en `~/.codex/agents/` o `~/.claude/agents/` si no quieres copiarlo a cada proyecto. Para Copilot, el perfil de proyecto va en `.github/agents/`. Tras instalarlo, abre una sesión nueva y pide al agente principal que delegue una investigación concreta en `researcher`.
 
-En Copilot cloud sobre GitHub.com, el perfil debe estar confirmado en la rama predeterminada para aparecer en el selector; copiarlo localmente sirve para el trabajo en el IDE o la CLI.
+El perfil `researcher.agent.md` está preparado para Copilot CLI. La CLI lo carga desde `.github/agents/` del proyecto. No se ha validado como perfil de Copilot en VS Code ni de Copilot cloud.
 
-En Codex, el perfil TOML permite elegir modelo e instrucciones. El `sandbox_mode` del perfil **no establece permisos de solo lectura independientes**: los subagentes heredan los permisos de la sesión principal. En Claude se limita a `Read`, `Glob` y `Grep`; en Copilot, a `read` y `search`. Las versiones concretas de modelo son específicas de cada herramienta y pueden cambiar sin alterar el rol de investigación.
+En Codex, el perfil TOML fija `gpt-6-luna` con esfuerzo `high`. El `sandbox_mode` del perfil **no establece permisos de solo lectura independientes**: los subagentes heredan los permisos de la sesión principal. En Claude se limita a `Read`, `Glob` y `Grep`; en Copilot CLI, a `read` y `search`. El perfil de Copilot CLI solicita `gpt-6-luna` con `reasoningEffort: medium`. La CLI puede aplicar una configuración de sesión con mayor prioridad o volver al modelo de la sesión si el solicitado no está disponible para la cuenta.
